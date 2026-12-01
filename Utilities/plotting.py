@@ -37,7 +37,14 @@ pgf_with_latex = {                      # setup matplotlib to use latex for outp
         r"\usepackage[T1]{fontenc}",        # plots will be generated using this preamble
         ]
     }
-mpl.rcParams.update(pgf_with_latex)
+
+mpl.rcParams.update({
+    "text.usetex": False,
+    "pgf.texsystem": "pdflatex",
+    "font.family": "serif",
+    "font.serif": ["DejaVu Serif"],
+    "pgf.preamble": r"\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}",
+})
 
 import matplotlib.pyplot as plt
 
